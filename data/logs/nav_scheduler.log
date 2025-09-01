@@ -1,0 +1,49 @@
+2025-06-25 17:36:04,690 INFO Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2025-06-25 17:36:04,690 INFO Starting NAV fetch scheduler for MySQL at 17:45 PM daily...
+2025-06-25 17:36:04,697 INFO Added job "fetch_and_store_nav" to job store "default"
+2025-06-25 17:36:04,697 INFO Scheduler started
+2025-06-25 17:45:00,121 INFO Running job "fetch_and_store_nav (trigger: cron[hour='17', minute='45'], next run at: 2025-06-26 17:45:00 IST)" (scheduled at 2025-06-25 17:45:00+05:30)
+2025-06-25 17:45:02,526 INFO Job "fetch_and_store_nav (trigger: cron[hour='17', minute='45'], next run at: 2025-06-26 17:45:00 IST)" executed successfully
+2025-07-18 10:23:59,588 INFO Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2025-07-18 10:23:59,610 INFO Starting NAV fetch scheduler for MySQL at 17:45 PM daily...
+2025-07-18 10:23:59,614 INFO Added job "fetch_and_store_nav" to job store "default"
+2025-07-18 10:23:59,614 INFO Scheduler started
+2025-07-18 16:22:15,449 INFO Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2025-07-18 16:22:15,476 INFO Starting NAV fetch scheduler for MySQL at 17:45 PM daily...
+2025-07-18 16:22:15,481 INFO Added job "fetch_and_store_nav" to job store "default"
+2025-07-18 16:22:15,481 INFO Scheduler started
+2025-07-18 17:45:00,136 INFO Running job "fetch_and_store_nav (trigger: cron[hour='17', minute='45'], next run at: 2025-07-18 17:45:00 IST)" (scheduled at 2025-07-18 17:45:00+05:30)
+2025-07-18 17:45:02,583 INFO Job "fetch_and_store_nav (trigger: cron[hour='17', minute='45'], next run at: 2025-07-19 17:45:00 IST)" executed successfully
+2025-07-21 17:46:40,498 INFO Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2025-07-21 17:46:40,523 INFO Starting NAV fetch scheduler for MySQL at 17:50 PM daily...
+2025-07-21 17:46:40,523 INFO Added job "fetch_and_store_nav" to job store "default"
+2025-07-21 17:46:40,523 INFO Scheduler started
+2025-07-21 17:50:00,651 INFO Running job "fetch_and_store_nav (trigger: cron[hour='17', minute='50'], next run at: 2025-07-21 17:50:00 IST)" (scheduled at 2025-07-21 17:50:00+05:30)
+2025-07-21 17:50:06,426 INFO Job "fetch_and_store_nav (trigger: cron[hour='17', minute='50'], next run at: 2025-07-22 17:50:00 IST)" executed successfully
+2025-07-28 10:48:01,949 INFO Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2025-07-28 10:48:01,977 INFO Starting NAV fetch scheduler for MySQL at 17:50 PM daily...
+2025-07-28 10:48:01,983 INFO Added job "fetch_and_store_nav" to job store "default"
+2025-07-28 10:48:02,012 INFO Scheduler started
+2025-07-28 17:50:00,132 INFO Running job "fetch_and_store_nav (trigger: cron[hour='17', minute='50'], next run at: 2025-07-28 17:50:00 IST)" (scheduled at 2025-07-28 17:50:00+05:30)
+2025-07-28 17:50:06,063 ERROR Job "fetch_and_store_nav (trigger: cron[hour='17', minute='50'], next run at: 2025-07-29 17:50:00 IST)" raised an exception
+Traceback (most recent call last):
+  File "D:\Python\NAV_scheduler\venv\lib\site-packages\mysql\connector\connection_cext.py", line 354, in _open_connection
+    self._cmysql.connect(**cnx_kwargs)
+_mysql_connector.MySQLInterfaceError: Can't connect to MySQL server on 'localhost:3306' (10061)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\Python\NAV_scheduler\venv\lib\site-packages\apscheduler\executors\base.py", line 131, in run_job
+    retval = job.func(*job.args, **job.kwargs)
+  File "D:\Python\NAV_scheduler\jobs\fetch_nav.py", line 40, in fetch_and_store_nav
+    conn = mysql.connector.connect(**MYSQL_CONFIG)
+  File "D:\Python\NAV_scheduler\venv\lib\site-packages\mysql\connector\pooling.py", line 322, in connect
+    return CMySQLConnection(*args, **kwargs)
+  File "D:\Python\NAV_scheduler\venv\lib\site-packages\mysql\connector\connection_cext.py", line 142, in __init__
+    self.connect(**kwargs)
+  File "D:\Python\NAV_scheduler\venv\lib\site-packages\mysql\connector\abstracts.py", line 1605, in connect
+    self._open_connection()
+  File "D:\Python\NAV_scheduler\venv\lib\site-packages\mysql\connector\connection_cext.py", line 360, in _open_connection
+    raise get_mysql_exception(
+mysql.connector.errors.DatabaseError: 2003 (HY000): Can't connect to MySQL server on 'localhost:3306' (10061)
